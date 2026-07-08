@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hire Top LatAm Talent — BA Global Talent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,300;1,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1C3A;
+    --ink-soft:#6A7791;
+    --ink-darkest:#0B1C3A;
+    --paper:#F5F6F5;
+    --paper-raised:#FFFFFF;
+    --brass:#C8972A;
+    --brass-dark:#A67A1F;
+    --line: rgba(11,28,58,0.14);
+    --radius: 4px;
+    --text-on-amber:#1A1400;
+    --error:#C0392B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; color:var(--ink); }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass-dark); font-weight:500; }
+
+  header{ padding:18px 0; background:var(--ink-darkest); }
+  header .wrap{ display:flex; justify-content:space-between; align-items:center; }
+  .logo-img{ height:46px; width:auto; display:block; }
+  nav a.cta-small{ background:var(--brass); color:var(--text-on-amber); padding:10px 20px; border-radius:var(--radius); font-size:14px; font-weight:600; }
+
+  .hero{ padding:56px 0 72px; background:var(--ink-darkest); color:#fff; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start; }
+  .hero .eyebrow{ color:var(--brass); }
+  .hero h1{ font-size:42px; line-height:1.12; margin:14px 0 8px; letter-spacing:-0.01em; color:#fff; }
+  .hero .sub{ font-family:'Fraunces', serif; font-style:italic; font-weight:300; font-size:19px; color:rgba(255,255,255,0.7); margin-bottom:16px; }
+  .hero p.lead{ font-size:16.5px; color:var(--brass); font-weight:500; max-width:460px; margin-bottom:16px; }
+  .checks div{ font-size:14px; color:rgba(255,255,255,0.85); margin-bottom:6px; }
+  .checks span{ color:var(--brass); font-weight:600; margin-right:6px; }
+  .trust-line{ margin-top:22px; font-size:12.5px; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.04em; }
+  .stat-row{ display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; }
+  .stat-row .num{ font-family:'IBM Plex Mono', monospace; font-size:24px; font-weight:500; color:#fff; }
+  .stat-row .label{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; max-width:120px; color:rgba(255,255,255,0.55); }
+
+  /* Form card */
+  .form-card{ background:var(--paper-raised); border-radius:10px; padding:32px 30px; box-shadow:0 24px 48px rgba(0,0,0,0.35); }
+  .form-card h2{ font-size:23px; margin-bottom:4px; }
+  .form-card .form-sub{ font-size:14px; color:var(--ink-soft); margin-bottom:22px; }
+  .field{ margin-bottom:16px; }
+  .field.row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label{ display:block; font-size:12.5px; font-weight:600; margin-bottom:5px; color:var(--ink); }
+  label .req{ color:var(--brass-dark); }
+  label .opt{ color:var(--ink-soft); font-weight:400; font-size:11px; }
+  input{ width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:var(--radius); font-family:'IBM Plex Sans', sans-serif; font-size:14.5px; color:var(--ink); background:#fff; transition:border-color .15s; }
+  input:focus{ outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(200,151,42,0.12); }
+  input.invalid{ border-color:var(--error); }
+  .field .err{ display:none; color:var(--error); font-size:12px; margin-top:5px; }
+  .field .err.show{ display:block; }
+  .btn-submit{ width:100%; background:var(--brass); color:var(--text-on-amber); border:none; padding:15px; border-radius:var(--radius); font-family:'IBM Plex Sans', sans-serif; font-weight:700; font-size:15.5px; cursor:pointer; margin-top:6px; transition:background .15s; }
+  .btn-submit:hover{ background:var(--brass-dark); }
+  .btn-submit:disabled{ opacity:0.6; cursor:not-allowed; }
+  .form-fine{ font-size:11.5px; color:var(--ink-soft); text-align:center; margin-top:14px; }
+  .form-status{ display:none; padding:12px; border-radius:var(--radius); font-size:13.5px; margin-bottom:16px; }
+  .form-status.error{ display:block; background:rgba(192,57,43,0.08); color:var(--error); border:1px solid rgba(192,57,43,0.25); }
+
+  /* Content sections */
+  section{ padding:72px 0; border-top:1px solid var(--line); }
+  .section-head{ max-width:580px; margin-bottom:40px; }
+  .section-head h2{ font-size:30px; margin-top:8px; }
+
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .step .n{ font-family:'IBM Plex Mono', monospace; color:var(--brass-dark); font-size:13px; }
+  .step h3{ font-size:18px; margin:10px 0 8px; }
+  .step p{ color:var(--ink-soft); font-size:14px; }
+
+  .roles-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .role-pill{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; font-size:14px; font-weight:500; }
+
+  .cand-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:28px; }
+  .cand-card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .cand-card .avatar{ width:100%; aspect-ratio:1; border-radius:2px; margin-bottom:12px; background:linear-gradient(150deg, #4A5A7A, var(--ink-darkest)); color:#fff; font-family:'Fraunces', serif; font-size:26px; display:flex; align-items:center; justify-content:center; }
+  .cand-card .role{ font-weight:600; font-size:14px; }
+  .cand-card .loc{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+  .cand-card .tag{ display:inline-block; margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:10px; background:rgba(200,151,42,0.14); color:var(--brass-dark); padding:3px 8px; border-radius:2px; }
+
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .why .eyebrow{ display:block; margin-bottom:6px; }
+  .why h3{ font-size:19px; margin-bottom:8px; }
+  .why p{ color:var(--ink-soft); font-size:14px; }
+  .trusted-by{ text-align:center; margin-top:64px; }
+  .trusted-by .eyebrow{ display:block; margin-bottom:22px; }
+  .trusted-by img{ height:56px; width:auto; margin:0 auto; }
+
+  .after-hire{ background:var(--ink-darkest); color:var(--paper-raised); border-top:none; }
+  .after-hire .section-head h2{ color:#fff; }
+  .after-hire .eyebrow{ color:var(--brass); }
+  .ah-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .ah-item .mono{ font-size:11px; color:var(--brass); }
+  .ah-item h3{ color:#fff; font-size:16.5px; margin:8px 0 8px; }
+  .ah-item p{ color:rgba(247,245,239,0.72); font-size:13px; }
+
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .testi{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+  .stars{ color:var(--brass); font-size:13px; margin-bottom:10px; }
+  .testi blockquote{ font-family:'Fraunces', serif; font-style:italic; font-size:15.5px; margin-bottom:14px; }
+  .testi .who{ font-size:13px; font-weight:600; }
+
+  details{ border-bottom:1px solid var(--line); padding:18px 0; }
+  summary{ cursor:pointer; font-weight:500; font-size:15px; list-style:none; display:flex; justify-content:space-between; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:'+'; font-family:'IBM Plex Mono'; color:var(--brass-dark); }
+  details[open] summary::after{ content:'–'; }
+  details p{ color:var(--ink-soft); margin-top:12px; font-size:14px; max-width:640px; }
+
+  .final-cta{ background:var(--ink-darkest); text-align:center; border-top:none; padding-bottom:72px; }
+  .final-cta h2{ font-size:34px; color:#fff; }
+  .final-cta h2 em{ font-style:italic; font-weight:300; color:var(--brass); font-family:'Fraunces', serif; }
+  .final-cta p{ color:rgba(255,255,255,0.65); margin:14px 0 28px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .final-cta .btn-primary{ display:inline-block; background:var(--brass); color:var(--text-on-amber); padding:15px 30px; border-radius:var(--radius); font-weight:700; font-size:15.5px; }
+  .final-cta .fine{ font-size:12.5px; margin-top:14px; color:rgba(255,255,255,0.4); }
+
+  footer{ padding:32px 0; text-align:center; font-size:12.5px; color:var(--ink-soft); }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero h1{ font-size:30px; }
+    .field.row2{ grid-template-columns:1fr; }
+    .steps, .why-grid, .ah-grid{ grid-template-columns:1fr; }
+    .roles-grid, .cand-grid{ grid-template-columns:repeat(2,1fr); }
+    .testi-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="https://baglobaltalent.com/"><img class="logo-img" src="https://baglobaltalent.com/wp-content/uploads/2025/11/BA-global-white-logo.svg" alt="BA Global Talent"></a>
+    <nav><a class="cta-small" href="#form">Get Started</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">LATAM Staffing, Fully Managed</span>
+      <h1>Hire Top LatAm Talent</h1>
+      <div class="sub">Fast, Managed &amp; Cost-Effective</div>
+      <p class="lead">Pre-vetted professionals. Ready in 7 days. Save up to 70% vs. U.S. salaries.</p>
+      <div class="checks">
+        <div><span>✓</span>Pre-vetted candidates: skills, English fluency, and culture fit tested</div>
+        <div><span>✓</span>Payroll, contracts &amp; compliance fully managed</div>
+        <div><span>✓</span>Aligned with U.S. business hours and culture</div>
+      </div>
+      <div class="trust-line">Trusted by 100+ U.S. companies and the U.S. Development Finance Corporation (DFC)</div>
+      <div class="stat-row">
+        <div><div class="num">100+</div><div class="label">U.S. companies served</div></div>
+        <div><div class="num">7–10</div><div class="label">Days to first candidates</div></div>
+        <div><div class="num">70%</div><div class="label">Cost savings vs. U.S. hires</div></div>
+        <div><div class="num">$30K+</div><div class="label">Annual savings per hire</div></div>
+      </div>
+    </div>
+
+    <div class="form-card" id="form">
+      <h2>Get your shortlist</h2>
+      <p class="form-sub">Tell us what you need. We'll be in touch within one business day.</p>
+      <div class="form-status" id="formStatus"></div>
+      <form id="leadForm" novalidate>
+        <div class="field row2">
+          <div>
+            <label for="firstname">First name <span class="req">*</span></label>
+            <input type="text" id="firstname" name="firstname" autocomplete="given-name" required>
+            <div class="err" data-for="firstname">Please enter your first name.</div>
+          </div>
+          <div>
+            <label for="lastname">Last name <span class="req">*</span></label>
+            <input type="text" id="lastname" name="lastname" autocomplete="family-name" required>
+            <div class="err" data-for="lastname">Please enter your last name.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Work email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+          <div class="err" data-for="email">Please use your work email — personal addresses (Gmail, Outlook, etc.) aren't accepted.</div>
+        </div>
+        <div class="field">
+          <label for="phone">Work phone <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" required>
+          <div class="err" data-for="phone">Please enter a valid phone number.</div>
+        </div>
+        <div class="field">
+          <label for="company">Company name <span class="opt">(optional)</span></label>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="jobtitle">Title <span class="opt">(optional)</span></label>
+          <input type="text" id="jobtitle" name="jobtitle" autocomplete="organization-title">
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">Get My Shortlist →</button>
+        <div class="form-fine">No credit card. No commitment. We reply within one business day.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Process</span>
+      <h2>How it works — 3 simple steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Tell us what you need</h3><p>Share the role, the budget, and your timeline in the form above. We'll take it from there.</p></div>
+      <div class="step"><div class="n">02</div><h3>Receive curated candidate profiles</h3><p>Within 7–10 business days, you'll get a shortlist of pre-vetted candidates — tested for English, skills, and culture fit.</p></div>
+      <div class="step"><div class="n">03</div><h3>Interview &amp; hire — only if you love them</h3><p>Interviews are free. You only pay once you select a candidate. One monthly invoice covers everything.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Place</span>
+      <h2>High-impact remote professionals across every function</h2>
+    </div>
+    <div class="roles-grid">
+      <div class="role-pill">⚖️ Legal Support &amp; Paralegals</div>
+      <div class="role-pill">🗂️ Executive &amp; Admin Assistants</div>
+      <div class="role-pill">📈 Sales Development Reps</div>
+      <div class="role-pill">📣 Marketing Assistants</div>
+      <div class="role-pill">💰 Finance &amp; Accounting</div>
+      <div class="role-pill">🎧 Customer Support</div>
+      <div class="role-pill">🔧 Project &amp; Ops Coordinators</div>
+      <div class="role-pill">💻 Software &amp; Tech Support</div>
+    </div>
+    <div class="cand-grid">
+      <div class="cand-card"><div class="avatar">MP</div><div class="role">Marketing Assistant</div><div class="loc">Buenos Aires, AR</div><span class="tag">✓ Vetted</span></div>
+      <div class="cand-card"><div class="avatar">JR</div><div class="role">SDR</div><div class="loc">Bogotá, CO</div><span class="tag">✓ Vetted</span></div>
+      <div class="cand-card"><div class="avatar">CA</div><div class="role">Software Support</div><div class="loc">Montevideo, UY</div><span class="tag">✓ Vetted</span></div>
+      <div class="cand-card"><div class="avatar">LF</div><div class="role">Paralegal</div><div class="loc">Ciudad de México, MX</div><span class="tag">✓ Vetted</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why BA Global Talent</span>
+      <h2>Why companies choose BA over other staffing solutions</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why"><span class="eyebrow">Cost</span><h3>Save up to 70%</h3><p>LATAM professionals deliver the same quality at a fraction of U.S. costs. No office overhead, no benefits complexity — one simple monthly invoice.</p></div>
+      <div class="why"><span class="eyebrow">Speed</span><h3>Candidates in 7–10 days</h3><p>No 2-month recruiting cycles. We move fast because we already know who's available and ready.</p></div>
+      <div class="why"><span class="eyebrow">Fully Managed</span><h3>Zero admin on your end</h3><p>Payroll, contracts, compliance, onboarding — all handled by BA. You focus on growing your business.</p></div>
+    </div>
+    <div class="trusted-by">
+      <span class="eyebrow">Trusted By</span>
+      <img src="https://baglobaltalent.com/wp-content/uploads/2026/06/DFC-logo.avif" alt="U.S. International Development Finance Corporation" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="after-hire">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">After You Hire</span>
+      <h2>We don't disappear once you sign</h2>
+    </div>
+    <div class="ah-grid">
+      <div class="ah-item"><div class="mono">ONBOARDING</div><h3>Guided ramp-up</h3><p>A first-week checklist so your new hire isn't fully dependent on you to get moving.</p></div>
+      <div class="ah-item"><div class="mono">PAYROLL</div><h3>One invoice, zero friction</h3><p>We handle local compliance and pay. You get a single monthly invoice, no surprises.</p></div>
+      <div class="ah-item"><div class="mono">RETENTION</div><h3>Real check-ins</h3><p>30/60/90-day follow-ups to catch issues before they turn into a resignation.</p></div>
+      <div class="ah-item"><div class="mono">GROWTH</div><h3>Scale the team</h3><p>When you need the next hire, we already know your team and how you work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Our Clients Say</span>
+      <h2>Results that speak for themselves</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We had two LATAM professionals onboarded in 10 days. Both were fluent, skilled, and proactive — and we cut hiring costs in half."</blockquote>
+        <div class="who">Partner, Legal Tech Firm — California</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"They saved us 40+ hours per hire. The best part? We didn't pay a cent until we made the hire."</blockquote>
+        <div class="who">COO, HR SaaS Company</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Their legal staffing model saved us $30K this year. I can't imagine hiring the old way again."</blockquote>
+        <div class="who">Director of Operations, Estate Planning Firm — Austin</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <details open><summary>Do you charge upfront?</summary><p>No. We only charge once you select and sign with a candidate.</p></details>
+    <details><summary>How does billing work?</summary><p>One monthly invoice that includes talent compensation, benefits, and admin fees. No surprises.</p></details>
+    <details><summary>How fast can you find candidates?</summary><p>We typically deliver a shortlist within 7–10 business days from your first call.</p></details>
+    <details><summary>What if the hire doesn't work out?</summary><p>We offer a free replacement guarantee. Your investment is protected.</p></details>
+    <details><summary>Do you only hire remote talent?</summary><p>Our core model is remote LATAM staffing. We also offer U.S. recruitment for local or onsite roles.</p></details>
+    <details><summary>What's the difference between outsourcing and recruiting?</summary><p>Outsourcing = remote LATAM professionals on a monthly model (we manage everything). Recruiting = one-time placement fee for permanent U.S. hires.</p></details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Ready to <em>build your team?</em></h2>
+    <p>Tell us what you need and get your shortlist of pre-vetted LATAM candidates within 7–10 business days.</p>
+    <a href="#form" class="btn-primary">Get My Shortlist →</a>
+    <div class="fine">No credit card. No commitment. We reply within one business day.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">BA Global Talent — a Delaware Company · baglobaltalent.com</div>
+</footer>
+
+<script>
+  // ---- HubSpot Forms API config ----
+  var HS_PORTAL_ID = "8071173";
+  var HS_FORM_GUID = "ddd4ea1c-51bc-43fc-ba8c-549f0d0d7f38";
+  var HS_ENDPOINT  = "https://api.hsforms.com/submissions/v3/integration/submit/" + HS_PORTAL_ID + "/" + HS_FORM_GUID;
+
+  // ---- Work-email validation: block personal domains ----
+  var PERSONAL_DOMAINS = [
+    "gmail.com","googlemail.com","yahoo.com","yahoo.co.uk","ymail.com","rocketmail.com",
+    "hotmail.com","hotmail.co.uk","outlook.com","live.com","msn.com","passport.com",
+    "aol.com","icloud.com","me.com","mac.com","proton.me","protonmail.com","gmx.com",
+    "zoho.com","yandex.com","mail.com","pm.me","hey.com","fastmail.com","tutanota.com"
+  ];
+
+  var form = document.getElementById('leadForm');
+  var statusBox = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+
+  function showError(fieldId){
+    var input = document.getElementById(fieldId);
+    var err = document.querySelector('.err[data-for="'+fieldId+'"]');
+    input.classList.add('invalid');
+    if(err) err.classList.add('show');
+  }
+  function clearError(fieldId){
+    var input = document.getElementById(fieldId);
+    var err = document.querySelector('.err[data-for="'+fieldId+'"]');
+    input.classList.remove('invalid');
+    if(err) err.classList.remove('show');
+  }
+
+  function isWorkEmail(email){
+    var at = email.lastIndexOf('@');
+    if(at === -1) return false;
+    var domain = email.slice(at+1).toLowerCase().trim();
+    return PERSONAL_DOMAINS.indexOf(domain) === -1;
+  }
+
+  ['firstname','lastname','email','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ clearError(id); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    statusBox.className = 'form-status';
+    var ok = true;
+
+    var firstname = document.getElementById('firstname').value.trim();
+    var lastname  = document.getElementById('lastname').value.trim();
+    var email     = document.getElementById('email').value.trim();
+    var phone     = document.getElementById('phone').value.trim();
+    var company   = document.getElementById('company').value.trim();
+    var jobtitle  = document.getElementById('jobtitle').value.trim();
+
+    if(!firstname){ showError('firstname'); ok = false; }
+    if(!lastname){ showError('lastname'); ok = false; }
+    if(!phone || phone.replace(/[^0-9]/g,'').length < 7){ showError('phone'); ok = false; }
+
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRe.test(email) || !isWorkEmail(email)){ showError('email'); ok = false; }
+
+    if(!ok){
+      // Bring the form into view in case the user clicked from the bottom CTA
+      document.getElementById('form').scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var payload = {
+      fields: [
+        { name: "firstname", value: firstname },
+        { name: "lastname",  value: lastname },
+        { name: "email",     value: email },
+        { name: "phone",     value: phone },
+        { name: "company",   value: company },
+        { name: "jobtitle",  value: jobtitle }
+      ],
+      context: {
+        pageUri: window.location.href,
+        pageName: document.title
+      }
+    };
+    var hutk = document.cookie.replace(/(?:(?:^|.*;\s*)hubspotutk\s*\=\s*([^;]*).*$)|^.*$/, "$1");
+    if(hutk){ payload.context.hutk = hutk; }
+
+    fetch(HS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){ return res.json().then(function(body){ return { ok: res.ok, body: body }; }); })
+    .then(function(result){
+      if(result.ok){
+        var params = new URLSearchParams({ name: firstname + ' ' + lastname, email: email });
+        window.location.href = 'thank-you.html?' + params.toString();
+      } else {
+        throw new Error((result.body && result.body.message) || 'Submission failed');
+      }
+    })
+    .catch(function(err){
+      statusBox.textContent = "Something went wrong sending your info. Please try again, or email us directly at info@baglobaltalent.com.";
+      statusBox.className = 'form-status error';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Get My Shortlist →';
+    });
+  });
+</script>
+
+</body>
+</html>
