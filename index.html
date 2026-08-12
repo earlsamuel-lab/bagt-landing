@@ -6,11 +6,7 @@
 <title>Hire Top LatAm Talent — BA Global Talent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://assets.calendly.com">
-<link rel="preconnect" href="https://calendly.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,300;1,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <style>
   :root{
     --ink:#0B1C3A;
@@ -20,10 +16,10 @@
     --paper-raised:#FFFFFF;
     --brass:#C8972A;
     --brass-dark:#A67A1F;
-    --teal:#0B1C3A;
     --line: rgba(11,28,58,0.14);
     --radius: 4px;
     --text-on-amber:#1A1400;
+    --error:#C0392B;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{ background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
@@ -39,13 +35,8 @@
   .logo-img{ height:46px; width:auto; display:block; }
   nav a.cta-small{ background:var(--brass); color:var(--text-on-amber); padding:10px 20px; border-radius:var(--radius); font-size:14px; font-weight:600; }
 
-  .hero{ padding:64px 0 80px; background:var(--ink-darkest); color:#fff; }
+  .hero{ padding:56px 0 72px; background:var(--ink-darkest); color:#fff; }
   .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start; }
-  .cta-row{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
-  .btn-primary{ background:var(--brass); color:var(--text-on-amber); padding:14px 26px; border-radius:var(--radius); font-weight:700; font-size:15px; border:none; cursor:pointer; }
-  .stat-row{ display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; }
-  .stat-row .num{ font-family:'IBM Plex Mono', monospace; font-size:24px; font-weight:500; }
-  .stat-row .label{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; max-width:120px; }
   .hero .eyebrow{ color:var(--brass); }
   .hero h1{ font-size:42px; line-height:1.12; margin:14px 0 8px; letter-spacing:-0.01em; color:#fff; }
   .hero .sub{ font-family:'Fraunces', serif; font-style:italic; font-weight:300; font-size:19px; color:rgba(255,255,255,0.7); margin-bottom:16px; }
@@ -53,29 +44,32 @@
   .checks div{ font-size:14px; color:rgba(255,255,255,0.85); margin-bottom:6px; }
   .checks span{ color:var(--brass); font-weight:600; margin-right:6px; }
   .trust-line{ margin-top:22px; font-size:12.5px; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.04em; }
-  .stat-row .num{ color:#fff; }
-  .stat-row .label{ color:rgba(255,255,255,0.55); }
+  .stat-row{ display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; }
+  .stat-row .num{ font-family:'IBM Plex Mono', monospace; font-size:24px; font-weight:500; color:#fff; }
+  .stat-row .label{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; max-width:120px; color:rgba(255,255,255,0.55); }
 
-  /* Inline Calendly embed in hero — the calendar IS the CTA */
-  .calendly-embed-shell{
-    background:var(--paper-raised); border-radius:8px; overflow:hidden;
-    box-shadow:0 24px 48px rgba(0,0,0,0.35);
-    height:690px;
-    position:relative;
-  }
-  .calendly-embed-shell .placeholder-txt{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    color:var(--ink-soft); font-size:13.5px; text-align:center; padding:0 30px;
-  }
-  /* Skeleton shimmer while Calendly boots — perceived speed */
-  .cal-skeleton{ position:absolute; inset:0; padding:34px 40px; }
-  .cal-skeleton .sk{ background:linear-gradient(90deg,#eee 25%,#f7f7f7 37%,#eee 63%); background-size:400% 100%; animation:shimmer 1.2s infinite; border-radius:6px; }
-  .cal-skeleton .sk-title{ height:22px; width:55%; margin:0 auto 26px; }
-  .cal-skeleton .sk-nav{ height:16px; width:40%; margin:0 auto 24px; }
-  .cal-skeleton .sk-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:12px; }
-  .cal-skeleton .sk-day{ aspect-ratio:1; border-radius:50%; }
-  @keyframes shimmer{ 0%{background-position:100% 0} 100%{background-position:-100% 0} }
+  /* Form card */
+  .form-card{ background:var(--paper-raised); border-radius:10px; padding:32px 30px; box-shadow:0 24px 48px rgba(0,0,0,0.35); }
+  .form-card h2{ font-size:23px; margin-bottom:4px; }
+  .form-card .form-sub{ font-size:14px; color:var(--ink-soft); margin-bottom:22px; }
+  .field{ margin-bottom:16px; }
+  .field.row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label{ display:block; font-size:12.5px; font-weight:600; margin-bottom:5px; color:var(--ink); }
+  label .req{ color:var(--brass-dark); }
+  label .opt{ color:var(--ink-soft); font-weight:400; font-size:11px; }
+  input{ width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:var(--radius); font-family:'IBM Plex Sans', sans-serif; font-size:14.5px; color:var(--ink); background:#fff; transition:border-color .15s; }
+  input:focus{ outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(200,151,42,0.12); }
+  input.invalid{ border-color:var(--error); }
+  .field .err{ display:none; color:var(--error); font-size:12px; margin-top:5px; }
+  .field .err.show{ display:block; }
+  .btn-submit{ width:100%; background:var(--brass); color:var(--text-on-amber); border:none; padding:15px; border-radius:var(--radius); font-family:'IBM Plex Sans', sans-serif; font-weight:700; font-size:15.5px; cursor:pointer; margin-top:6px; transition:background .15s; }
+  .btn-submit:hover{ background:var(--brass-dark); }
+  .btn-submit:disabled{ opacity:0.6; cursor:not-allowed; }
+  .form-fine{ font-size:11.5px; color:var(--ink-soft); text-align:center; margin-top:14px; }
+  .form-status{ display:none; padding:12px; border-radius:var(--radius); font-size:13.5px; margin-bottom:16px; }
+  .form-status.error{ display:block; background:rgba(192,57,43,0.08); color:var(--error); border:1px solid rgba(192,57,43,0.25); }
 
+  /* Content sections */
   section{ padding:72px 0; border-top:1px solid var(--line); }
   .section-head{ max-width:580px; margin-bottom:40px; }
   .section-head h2{ font-size:30px; margin-top:8px; }
@@ -88,12 +82,12 @@
   .roles-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
   .role-pill{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:16px; font-size:14px; font-weight:500; }
 
-  .cand-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:8px; }
+  .cand-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:28px; }
   .cand-card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
-  .cand-card .avatar{ width:100%; aspect-ratio:1; border-radius:2px; margin-bottom:12px; background:linear-gradient(150deg, var(--ink-soft), var(--ink-darkest)); color:var(--paper-raised); font-family:'Fraunces', serif; font-size:26px; display:flex; align-items:center; justify-content:center; }
+  .cand-card .avatar{ width:100%; aspect-ratio:1; border-radius:2px; margin-bottom:12px; background:linear-gradient(150deg, #4A5A7A, var(--ink-darkest)); color:#fff; font-family:'Fraunces', serif; font-size:26px; display:flex; align-items:center; justify-content:center; }
   .cand-card .role{ font-weight:600; font-size:14px; }
   .cand-card .loc{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
-  .cand-card .tag{ display:inline-block; margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:10px; background:rgba(76,122,115,0.12); color:var(--teal); padding:3px 8px; border-radius:2px; }
+  .cand-card .tag{ display:inline-block; margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:10px; background:rgba(200,151,42,0.14); color:var(--brass-dark); padding:3px 8px; border-radius:2px; }
 
   .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
   .why .eyebrow{ display:block; margin-bottom:6px; }
@@ -104,11 +98,11 @@
   .trusted-by img{ height:56px; width:auto; margin:0 auto; }
 
   .after-hire{ background:var(--ink-darkest); color:var(--paper-raised); border-top:none; }
-  .after-hire .section-head h2{ color:var(--paper-raised); }
+  .after-hire .section-head h2{ color:#fff; }
   .after-hire .eyebrow{ color:var(--brass); }
   .ah-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
   .ah-item .mono{ font-size:11px; color:var(--brass); }
-  .ah-item h3{ color:var(--paper-raised); font-size:16.5px; margin:8px 0 8px; }
+  .ah-item h3{ color:#fff; font-size:16.5px; margin:8px 0 8px; }
   .ah-item p{ color:rgba(247,245,239,0.72); font-size:13px; }
 
   .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
@@ -124,31 +118,22 @@
   details[open] summary::after{ content:'–'; }
   details p{ color:var(--ink-soft); margin-top:12px; font-size:14px; max-width:640px; }
 
-  .final-cta{ background:var(--ink-darkest); text-align:center; border-top:none; padding-bottom:64px; }
+  .final-cta{ background:var(--ink-darkest); text-align:center; border-top:none; padding-bottom:72px; }
   .final-cta h2{ font-size:34px; color:#fff; }
   .final-cta h2 em{ font-style:italic; font-weight:300; color:var(--brass); font-family:'Fraunces', serif; }
   .final-cta p{ color:rgba(255,255,255,0.65); margin:14px 0 28px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .final-cta .btn-primary{ display:inline-block; background:var(--brass); color:var(--text-on-amber); padding:15px 30px; border-radius:var(--radius); font-weight:700; font-size:15.5px; }
   .final-cta .fine{ font-size:12.5px; margin-top:14px; color:rgba(255,255,255,0.4); }
-  .final-cta .btn-primary{ background:var(--brass); color:var(--text-on-amber); }
-  .final-calendly-shell{
-    max-width:520px; margin:36px auto 0; background:var(--paper-raised); border-radius:8px;
-    height:690px; box-shadow:0 24px 48px rgba(0,0,0,0.35); position:relative; overflow:hidden;
-  }
-  .final-calendly-shell > .unused{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    color:var(--ink-soft); font-size:13.5px;
-  }
 
   footer{ padding:32px 0; text-align:center; font-size:12.5px; color:var(--ink-soft); }
 
   @media (max-width: 860px){
     .hero-grid{ grid-template-columns:1fr; }
-    .calendly-embed-shell{ height:660px; }
-    .final-calendly-shell{ height:660px; }
+    .hero h1{ font-size:30px; }
+    .field.row2{ grid-template-columns:1fr; }
     .steps, .why-grid, .ah-grid{ grid-template-columns:1fr; }
     .roles-grid, .cand-grid{ grid-template-columns:repeat(2,1fr); }
     .testi-grid{ grid-template-columns:1fr; }
-    .hero h1{ font-size:30px; }
   }
 </style>
 </head>
@@ -157,14 +142,14 @@
 <header>
   <div class="wrap">
     <a href="https://baglobaltalent.com/"><img class="logo-img" src="https://baglobaltalent.com/wp-content/uploads/2025/11/BA-global-white-logo.svg" alt="BA Global Talent"></a>
-    <nav><a class="cta-small" href="#agendar">Book a Free Call</a></nav>
+    <nav><a class="cta-small" href="#form">Get Started</a></nav>
   </div>
 </header>
 
-<section class="hero" style="border-top:none;">
+<section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">LatAm Staffing, Fully Managed</span>
+      <span class="eyebrow">LATAM Staffing, Fully Managed</span>
       <h1>Hire Top LatAm Talent</h1>
       <div class="sub">Fast, Managed &amp; Cost-Effective</div>
       <p class="lead">Pre-vetted professionals. Ready in 7 days. Save up to 70% vs. U.S. salaries.</p>
@@ -181,12 +166,45 @@
         <div><div class="num">$30K+</div><div class="label">Annual savings per hire</div></div>
       </div>
     </div>
-    <div class="calendly-embed-shell" id="calendly-hero">
-      <div class="cal-skeleton" id="calendly-hero-placeholder" aria-hidden="true">
-        <div class="sk sk-title"></div>
-        <div class="sk sk-nav"></div>
-        <div class="sk-grid"><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div></div>
-      </div>
+
+    <div class="form-card" id="form">
+      <h2>Get your shortlist</h2>
+      <p class="form-sub">Tell us what you need. We'll be in touch within one business day.</p>
+      <div class="form-status" id="formStatus"></div>
+      <form id="leadForm" novalidate>
+        <div class="field row2">
+          <div>
+            <label for="firstname">First name <span class="req">*</span></label>
+            <input type="text" id="firstname" name="firstname" autocomplete="given-name" required>
+            <div class="err" data-for="firstname">Please enter your first name.</div>
+          </div>
+          <div>
+            <label for="lastname">Last name <span class="req">*</span></label>
+            <input type="text" id="lastname" name="lastname" autocomplete="family-name" required>
+            <div class="err" data-for="lastname">Please enter your last name.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Work email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+          <div class="err" data-for="email">Please use your work email — personal addresses (Gmail, Outlook, etc.) aren't accepted.</div>
+        </div>
+        <div class="field">
+          <label for="phone">Work phone <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" required>
+          <div class="err" data-for="phone">Please enter a valid phone number.</div>
+        </div>
+        <div class="field">
+          <label for="company">Company name <span class="opt">(optional)</span></label>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="jobtitle">Title <span class="opt">(optional)</span></label>
+          <input type="text" id="jobtitle" name="jobtitle" autocomplete="organization-title">
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">Get My Shortlist →</button>
+        <div class="form-fine">No credit card. No commitment. We reply within one business day.</div>
+      </form>
     </div>
   </div>
 </section>
@@ -198,7 +216,7 @@
       <h2>How it works — 3 simple steps</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Book your free call</h3><p>Tell us the role, the budget, and your timeline. We'll take it from there.</p></div>
+      <div class="step"><div class="n">01</div><h3>Tell us what you need</h3><p>Share the role, the budget, and your timeline in the form above. We'll take it from there.</p></div>
       <div class="step"><div class="n">02</div><h3>Receive curated candidate profiles</h3><p>Within 7–10 business days, you'll get a shortlist of pre-vetted candidates — tested for English, skills, and culture fit.</p></div>
       <div class="step"><div class="n">03</div><h3>Interview &amp; hire — only if you love them</h3><p>Interviews are free. You only pay once you select a candidate. One monthly invoice covers everything.</p></div>
     </div>
@@ -221,8 +239,6 @@
       <div class="role-pill">🔧 Project &amp; Ops Coordinators</div>
       <div class="role-pill">💻 Software &amp; Tech Support</div>
     </div>
-
-    <!-- P0: candidate showcase con perfiles individuales, gap real vs Near -->
     <div class="cand-grid">
       <div class="cand-card"><div class="avatar">MP</div><div class="role">Marketing Assistant</div><div class="loc">Buenos Aires, AR</div><span class="tag">✓ Vetted</span></div>
       <div class="cand-card"><div class="avatar">JR</div><div class="role">SDR</div><div class="loc">Bogotá, CO</div><span class="tag">✓ Vetted</span></div>
@@ -250,7 +266,6 @@
   </div>
 </section>
 
-<!-- P0: seccion After You Hire, no existe hoy en el sitio real -->
 <section class="after-hire">
   <div class="wrap">
     <div class="section-head">
@@ -307,59 +322,128 @@
   </div>
 </section>
 
-<section class="final-cta" id="agendar">
+<section class="final-cta">
   <div class="wrap">
     <h2>Ready to <em>build your team?</em></h2>
-    <p>Book a free 15-minute call with our CEO. No commitment, just clarity on who you can hire, what it costs, and how fast we can move.</p>
-    <div class="fine">No credit card. No commitment. Cancel anytime.</div>
-    <div class="final-calendly-shell" id="calendly-final">
-      <div class="cal-skeleton" id="calendly-final-placeholder" aria-hidden="true">
-        <div class="sk sk-title"></div>
-        <div class="sk sk-nav"></div>
-        <div class="sk-grid"><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div><div class="sk sk-day"></div></div>
-      </div>
-    </div>
+    <p>Tell us what you need and get your shortlist of pre-vetted LATAM candidates within 7–10 business days.</p>
+    <a href="#form" class="btn-primary">Get My Shortlist →</a>
+    <div class="fine">No credit card. No commitment. We reply within one business day.</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">BA Global Talent — a Delaware Company · baglobaltalent.com</div>
 </footer>
+
 <script>
-  // Calendly link real (confirmado: mismo que "Hire Talent" en el menu del sitio)
-  var CALENDLY_URL = "https://calendly.com/vpfullerton-baglobaltalent/15-minute-meeting-website";
-  var CALENDLY_PARAMS = '?hide_event_type_details=1&hide_gdpr_banner=1&background_color=ffffff&primary_color=c8972a';
+  // ---- HubSpot Forms API config ----
+  var HS_PORTAL_ID = "8071173";
+  var HS_FORM_GUID = "ddd4ea1c-51bc-43fc-ba8c-549f0d0d7f38";
+  var HS_ENDPOINT  = "https://api.hsforms.com/submissions/v3/integration/submit/" + HS_PORTAL_ID + "/" + HS_FORM_GUID;
 
-  function mountCalendly(containerId, placeholderId){
-    var container = document.getElementById(containerId);
-    var placeholder = document.getElementById(placeholderId);
-    if(!container || container.dataset.mounted) return;
-    container.dataset.mounted = '1';
-    if(placeholder) placeholder.remove();
-    var widget = document.createElement('div');
-    widget.style.height = '100%';
-    widget.style.width = '100%';
-    container.appendChild(widget);
-    window.Calendly.initInlineWidget({ url: CALENDLY_URL + CALENDLY_PARAMS, parentElement: widget });
+  // ---- Work-email validation: block personal domains ----
+  var PERSONAL_DOMAINS = [
+    "gmail.com","googlemail.com","yahoo.com","yahoo.co.uk","ymail.com","rocketmail.com",
+    "hotmail.com","hotmail.co.uk","outlook.com","live.com","msn.com","passport.com",
+    "aol.com","icloud.com","me.com","mac.com","proton.me","protonmail.com","gmx.com",
+    "zoho.com","yandex.com","mail.com","pm.me","hey.com","fastmail.com","tutanota.com"
+  ];
+
+  var form = document.getElementById('leadForm');
+  var statusBox = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+
+  function showError(fieldId){
+    var input = document.getElementById(fieldId);
+    var err = document.querySelector('.err[data-for="'+fieldId+'"]');
+    input.classList.add('invalid');
+    if(err) err.classList.add('show');
+  }
+  function clearError(fieldId){
+    var input = document.getElementById(fieldId);
+    var err = document.querySelector('.err[data-for="'+fieldId+'"]');
+    input.classList.remove('invalid');
+    if(err) err.classList.remove('show');
   }
 
-  // Hero: montar apenas el script de Calendly este disponible (esta above the fold, sin lazy)
-  function whenCalendlyReady(cb){
-    if(window.Calendly){ cb(); return; }
-    var t = setInterval(function(){ if(window.Calendly){ clearInterval(t); cb(); } }, 50);
+  function isWorkEmail(email){
+    var at = email.lastIndexOf('@');
+    if(at === -1) return false;
+    var domain = email.slice(at+1).toLowerCase().trim();
+    return PERSONAL_DOMAINS.indexOf(domain) === -1;
   }
-  whenCalendlyReady(function(){ mountCalendly('calendly-hero', 'calendly-hero-placeholder'); });
 
-  // Seccion final: lazy, se monta solo cuando el usuario se acerca scrolleando
-  var finalObserver = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        whenCalendlyReady(function(){ mountCalendly('calendly-final', 'calendly-final-placeholder'); });
-        finalObserver.disconnect();
+  ['firstname','lastname','email','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ clearError(id); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    statusBox.className = 'form-status';
+    var ok = true;
+
+    var firstname = document.getElementById('firstname').value.trim();
+    var lastname  = document.getElementById('lastname').value.trim();
+    var email     = document.getElementById('email').value.trim();
+    var phone     = document.getElementById('phone').value.trim();
+    var company   = document.getElementById('company').value.trim();
+    var jobtitle  = document.getElementById('jobtitle').value.trim();
+
+    if(!firstname){ showError('firstname'); ok = false; }
+    if(!lastname){ showError('lastname'); ok = false; }
+    if(!phone || phone.replace(/[^0-9]/g,'').length < 7){ showError('phone'); ok = false; }
+
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRe.test(email) || !isWorkEmail(email)){ showError('email'); ok = false; }
+
+    if(!ok){
+      // Bring the form into view in case the user clicked from the bottom CTA
+      document.getElementById('form').scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var payload = {
+      fields: [
+        { name: "firstname", value: firstname },
+        { name: "lastname",  value: lastname },
+        { name: "email",     value: email },
+        { name: "phone",     value: phone },
+        { name: "company",   value: company },
+        { name: "jobtitle",  value: jobtitle }
+      ],
+      context: {
+        pageUri: window.location.href,
+        pageName: document.title
       }
+    };
+    var hutk = document.cookie.replace(/(?:(?:^|.*;\s*)hubspotutk\s*\=\s*([^;]*).*$)|^.*$/, "$1");
+    if(hutk){ payload.context.hutk = hutk; }
+
+    fetch(HS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){ return res.json().then(function(body){ return { ok: res.ok, body: body }; }); })
+    .then(function(result){
+      if(result.ok){
+        var params = new URLSearchParams({ name: firstname + ' ' + lastname, email: email });
+        window.location.href = 'thank-you.html?' + params.toString();
+      } else {
+        throw new Error((result.body && result.body.message) || 'Submission failed');
+      }
+    })
+    .catch(function(err){
+      statusBox.textContent = "Something went wrong sending your info. Please try again, or email us directly at info@baglobaltalent.com.";
+      statusBox.className = 'form-status error';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Get My Shortlist →';
     });
-  }, { rootMargin: '900px' });
-  finalObserver.observe(document.getElementById('calendly-final'));
+  });
 </script>
+
 </body>
 </html>
